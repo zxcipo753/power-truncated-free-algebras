@@ -1,0 +1,65 @@
+Checking CubicAbsorption
+'MagicPolynomials.remove_left_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubicCommutatorObstruction
+'CubicCommutatorObstruction.surviving_alternating_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubicObstruction
+'CubicObstruction.long_word_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking CubicPositiveCharacteristic
+'CubicPositiveCharacteristic.surviving_alternating_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExponentTwo
+'MagicPolynomials.exponentTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FilteredGrowth
+'MagicPolynomials.FilteredGrowth.three_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.FilteredGrowth.two_generators_no_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FilteredRank
+'MagicPolynomials.FilteredRank.presentation_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.FilteredRank.augmented_presentation_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GrowthCertificate
+'MagicPolynomials.three_or_more' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.two_with_no_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HigherVariableStatement
+Checking MagicIndependence
+Checking MagicSpan
+'MagicPolynomials.spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.finite_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.long_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NonMagicWitness
+'MagicPolynomials.not_mem_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.alternating_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.example_vanishes' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SquareObstruction
+'SquareObstruction.square_relation_not_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking WordDerivative
+lean/WordDerivative.lean:78:0: warning: automatically included section variable(s) unused in theorem 'WordDerivative.decompose':
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Checking FactorizedQuadratic
+'MagicPolynomials.factorized_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking FilteredPresentation
+'MagicPolynomials.FilteredPresentation.unbounded_over_truncation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Checking FreeFiltration
+Checking QuotientMagic
+'MagicPolynomials.magic_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking MagicDimension
+'MagicPolynomials.exact_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RelatorDerivative
+'WordDerivative.derivative_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortWords
+'WordDerivative.finite_truncated_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WordDerivative.filtration_le_of_long_words' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TruncatedArithmetic
+Checking TruncatedGrowth
+'WordDerivative.infinite_of_truncated_relators' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TruncatedRelators
+'WordDerivative.rho_covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HigherVariableBridge
+'MagicPolynomials.threeOrMore_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.no_higherVariableExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NoQuadratic
+'MagicPolynomials.two_no_quadratic_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MagicPolynomials.exists_quadratic_of_magic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 26 modules.

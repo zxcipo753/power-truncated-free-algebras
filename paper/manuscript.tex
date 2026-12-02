@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Admissibility and dimension in power-truncated free algebras},pdfauthor={Peiwei Wu and Qian Peng},pdfkeywords={free associative algebra, nilpotence, quadratic algebra, truncated polynomial extension, Golod--Shafarevich inequality}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{K\langle x,y\rangle}
+\newcommand{\pr}{\mathbf P}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Admissibility and dimension in power-truncated free algebras}
+\author{Peiwei Wu\qquad Qian Peng\textsuperscript{*}\\[3pt]
+\small \textsuperscript{*}Corresponding author}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study quotients of a free associative algebra by powers of its fixed generators and one additional relation. For two generators and a full-rank homogeneous quadratic relation, we associate a projective transformation over the ground field. The quotient is infinite-dimensional precisely when the two generator lines share a finite orbit whose size is at most both power exponents. Products of consecutive translates of each generator determine the entire Hilbert function, including its eventual constant value. For the inhomogeneous relation $xy=P(y)+Q(y)x$, with $P,Q\in y^2K[y]$, we give a normal basis at equal power exponents $n$, proving that the dimension is $n^2$ and the augmentation ideal has nilpotence index $2n-1$. For three or more generators, a filtered growth estimate gives infinite dimension at every common exponent $n\ge4$ whenever the additional relation has order at least two.
+\end{abstract}
+
+\section{The fixed-generator problem}
+Write $T_r=K\langle x_1,\ldots,x_r\rangle$ over a field $K$ and $J=(x_1,\ldots,x_r)$. All ideals are two-sided. For $f\in J^2$ and $n_i\ge2$ put
+\[
+ A(f;n_1,\ldots,n_r)=T_r/(x_1^{n_1},\ldots,x_r^{n_r},f).
+\]
+We call the presentation \emph{admissible} if the image of $J$ is nilpotent, equivalently if some length bounds all nonzero words. This implies finite dimension. For homogeneous $f$ the converse follows by grading. We use admissibility in the polynomial quotient throughout.
+
+Mare asked which additional relations give admissibility for every common exponent $n$. The motivating examples differ by a single letter. For $f=xy+y^2+y^2x$ Mare predicted dimension $n^2$, whereas $xy^2+y^2+y^2x$ was expected to allow arbitrarily long words~\cite{mare}. The normal basis in Section~\ref{sec:basis} proves the dimension prediction for a family containing the first example. A two-dimensional matrix representation over $K[t]$ settles the second. Mare also asked about three or more generators and about classifying relations through degree three.
+
+For a homogeneous quadratic the first difficulty already occurs in degree one. Changing the basis to simplify the relation also moves the two lines whose powers vanish. Our criterion retains those lines and lets the relation act on them by a projective transformation. For example, the relation $x^2+yx+y^2$ gives the three-cycle $[x],[y],[x+y]$. When $x^2=y^2=0$ the quotient is finite-dimensional. With $x^3=y^3=0$, words survive in every degree. Theorem~\ref{thm:classification} gives this threshold over every field, and Proposition~\ref{prop:hilbert} determines the dimension in each degree.
+
+For homogeneous quadratics, Zhang's twist construction~\cite{zhang} makes the fixed lines visible. Artin and Stafford's invariant-ideal correspondence, as used by Reichstein, Rogalski and Zhang~\cite[proof of Proposition 2.2]{rrz}, explains geometrically why a finite invariant support can survive a two-sided quotient. We derive the explicit orbit-length threshold by following the two power relations through the twist. Keeping all their consecutive translates also gives the Hilbert function in each individual degree, including the low degrees invisible to the ideal-sheaf correspondence. For the inhomogeneous family, the natural comparison is to noncommutative truncated polynomial extensions, where an ordered vector-space basis and a matrix representation describe a twisting map~\cite{guccione}. For $P=0$, passing to the opposite algebra places the coefficients in the divisible-coefficient family of~\cite[Theorem 4.18]{guccione}. Here $P$ can survive truncation. A representation on a rectangular array of monomials shows which powers remain independent. For three or more generators the classical filtered Golod--Shafarevich inequality gives a uniform obstruction (Theorem~\ref{thm:growth}).
+
+\section{Homogeneous quadratics with fixed axes}\label{sec:quadratic}
+Let $x,y$ be an ordered basis of $V$ and let
+\[
+ f=ax^2+bxy+cyx+dy^2,\qquad
+ M=\begin{pmatrix}a&b\\c&d\end{pmatrix},\qquad
+ S=\begin{pmatrix}b&-a\\ d&-c\end{pmatrix}.
+\]
+A matrix acts on coefficient columns in the ordered basis $(x,y)$. Write $A_{u,v}=A(f;u,v)$.
+
+\begin{theorem}\label{thm:classification}
+For $u,v\ge2$ the following statements hold over every field.
+\begin{enumerate}
+\item If $M=0$, then $A_{u,v}$ is infinite-dimensional.
+\item If $M$ has rank one, write $f=\ell m$ with nonzero linear forms. The equal-cutoff presentation is admissible for every cutoff precisely when $\ell,m$ are independent.
+\item If $M$ has rank two, $A_{u,v}$ is infinite-dimensional precisely when $[x]$ and $[y]$ lie in a common finite $S$-orbit in $\pr(V)$ of size at most $\min(u,v)$. In all other cases the presentation is admissible.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Ranks zero and one.} For the zero relation, alternating words survive at arbitrarily high degrees. In rank one with independent factors set $U=\ell$, $V'=m$. The algebra modulo $UV'=0$ has basis $(V')^i U^j$, by discarding words containing the forbidden adjacent pair. At least one coordinate generator $z$ has a nonzero $U$-coefficient $s$. Thus $Uz^n=s^n U^{n+1}$, because the first $V'$ in any other summand is immediately preceded by $U$. Right multiplication of a coordinate power by $V'$ similarly forces $(V')^{n+1}=0$. Only finitely many normal words survive, and the grading gives admissibility.
+
+If the factors are proportional, a coordinate square leaves alternating words. Otherwise separate rescalings of the fixed axes reduce the extra relation to $(x+y)^2=0$. The following block matrices over $K$ are a witness at cutoff four:
+\[
+ U=\begin{pmatrix}0&1\\0&0\end{pmatrix},\quad C=\begin{pmatrix}1&-1\\1&-1\end{pmatrix},\qquad
+ X=\begin{pmatrix}0&I\\U&0\end{pmatrix},\quad Y=\begin{pmatrix}0&-I\\C&0\end{pmatrix}.
+\]
+Indeed $U^2=C^2=0$, so $X^4=Y^4=0$, and $(X+Y)^2=0$. Both diagonal blocks of $X^2Y^2$ equal $-UC$. Since $UC$ is an idempotent with upper left entry one, the $j$-th power of each block has upper left entry $(-1)^j$. Consequently $(x^2y^2)^j$ survives for every $j\ge1$, also in characteristic two. This square case has an older geometric description. Eliminating the third generator in the central-vertex presentation for the star of type $(4,4,2)$ in Malkin, Ostrik and Vybornov~\cite[\S3]{mov} gives exactly the same relations. The Hilbert series of the affine preprojective algebra also gives infinite dimension for this corner; see Etingof and Eu~\cite{eu} for arbitrary fields. The matrices above identify a particular surviving word over every field.
+
+\emph{The twist in rank two.} Suppose $M$ is invertible. Put $R=K[x,y]$ and let $\sigma$ act on $V$ by $S$ and multiplicatively on $R$. On the underlying graded vector space of $R$ use the product $p\star q=p\sigma^{\deg p}(q)$ for homogeneous $p$. To identify $T_2/(f)$ with this twist, apply
+$1\otimes\sigma\otimes\cdots\otimes\sigma^{D-1}$ in tensor degree $D$. The identity
+\[
+ MS^{\mathsf T}=(ad-bc)\begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+carries the relator to a nonzero multiple of the commutator tensor. In any later adjacent pair of positions there is an extra simultaneous power of $\sigma$, which scales this alternating tensor by a nonzero determinant. Hence in every degree the tensor map carries the entire relation space onto the commutativity relation space. Concatenation transports to $\star$.
+
+For $z=x,y$ set $g_{z,s}=\prod_{i=0}^{s-1}\sigma^i(z)$ in $R$. In degree $D$ the ideal of the two power relations in the twist has underlying vector subspace
+\begin{equation}\label{eq:twist}
+ \sum_{(z,s)=(x,u),(y,v)}\ \sum_{j=0}^{D-s}\sigma^j(g_{z,s})R_{D-s}.
+\end{equation}
+An empty sum contributes zero. Fixing the left multiplier degree $j$ gives this summand because the free factors on the two sides span all of $R_{D-s}$ after the invertible substitutions.
+
+\emph{The orbit test.} A common linear factor of all the $\sigma^j(g_{x,u})$, $j\ge0$, defines a line whose entire backward orbit lies among the first $u$ lines in the orbit of $[x]$. Invertibility then makes this a periodic orbit containing $[x]$, of size at most $u$. Conversely, every line in such an orbit divides all the products. Applying this to $y$ gives the common-orbit condition. If a common factor exists it divides~\eqref{eq:twist} in every large degree, so the quotient is infinite-dimensional. If there is none, finitely many of the shifted products already have gcd one, since they split into linear factors and the first product has finitely many. Their ordinary homogeneous ideal in $K[x,y]$ contains a power of $x$: dehomogenize at $x=1$, use a one-variable B\'ezout identity, and homogenize to a common degree. Interchanging $x,y$ yields a power of $y$. In sufficiently high degree all shifts in this finite list occur in~\eqref{eq:twist}, and their multiples span the full degree. This proves the last assertion.
+\end{proof}
+
+
+
+
+\subsection{Dimensions in individual degrees}
+
+In degree $D$, a power relation at the start of a word contributes the product of $s$ successive linear factors $z,\sigma(z),\ldots,\sigma^{s-1}(z)$. Placing the relation one letter farther to the right replaces the first factor by $\sigma^s(z)$. This single-factor change determines the dimension of the sum in~\eqref{eq:twist}.
+
+\begin{proposition}\label{prop:hilbert}
+Keep the invertible-matrix hypothesis. Fix $D\ge0$. For $(z,s)=(x,u),(y,v)$ let
+\[
+ G_z(D)=\gcd_{0\le j\le D-s}\sigma^j(g_{z,s})
+\]
+up to a nonzero scalar; set $G_z(D)=0$ if $D<s$. For a homogeneous binary form $H$ set $b_D(H)=\max\{0,D+1-\deg H\}$ if $H\ne0$ and $b_D(0)=0$. With $\operatorname{lcm}(0,H)=\operatorname{lcm}(H,0)=0$, the degree-$D$ component has dimension
+\[
+ D+1-b_D(G_x(D))-b_D(G_y(D))
+       +b_D\bigl(\operatorname{lcm}(G_x(D),G_y(D))\bigr).
+\]
+\end{proposition}
+\begin{proof}
+For one generator with $D\ge s$, write $h_j=\sigma^j(g_{z,s})$. After the first $j+1$ windows the contribution in~\eqref{eq:twist} equals the full space of degree-$D$ multiples of $\gcd(h_0,\ldots,h_j)$. This holds for $j=0$. Consecutive windows share their middle $s-1$ factors, with multiplicities. Thus the next window either preserves the current gcd or removes a single linear factor. In the first case the new space lies in the old one. In the second case, writing the old gcd as $LG'$ and the new one as $G'$, the full space of multiples grows by one dimension. The new window has lower $L$-multiplicity than $LG'$. Multiplying it by a power of a linear form independent of $L$ therefore supplies an element of degree $D$ outside the old space. This proves the assertion by induction. Finally, the intersection of the two spaces of degree-$D$ multiples consists of multiples of their least common multiple. Taking dimensions gives the formula.
+\end{proof}
+
+\begin{corollary}\label{cor:tail}
+Under the hypotheses of Proposition~\ref{prop:hilbert}, for every $D\ge 2\max(u,v)$ one has
+\[
+ \dim_K (A_{u,v})_D =
+ \begin{cases}
+ h\lfloor\min(u,v)/h\rfloor,&\text{if the two axes lie in a common finite orbit of size }h,\\
+ 0,&\text{otherwise.}
+ \end{cases}
+\]
+\end{corollary}
+\begin{proof}
+On an orbit of size $h$ write $s=kh+r$ with $0\le r<h$. Every window contains every line with multiplicity $k$, together with $r$ consecutive extra lines. Among the shifts from $0$ through $r$, no extra line is common to all: for an extra line in position $i$, the shift $i+1$ omits it from the extra segment. For a nonperiodic orbit the windows at shifts $0$ and $s$ are disjoint. These shifts are available once $D\ge2s$. The two resulting gcds then have total degree at most $u+v\le D$; the formula in Proposition~\ref{prop:hilbert} reduces to the degree of their common gcd.
+\end{proof}
+
+For instance, let $f=xy-yx-x^2$ and $u=v=3$. Here $\sigma(x)=x$ and $\sigma(y)=y+x$, so the two axes have distinct orbits in every characteristic. At $D=4$ the two $y$-windows have gcd $(y+x)(y+2x)$ over $\mathbb Q$ and gcd $y(y+x)(y+2x)$ over $\mathbf F_3$. The two quotients therefore have Hilbert functions $(1,2,3,2)$ and $(1,2,3,2,1)$ respectively. The characteristic-three value recovers the restricted Jordan plane in Cibils, Lauve and Witherspoon~\cite[Theorem 3.5]{clw} after rescaling one generator. A zero component forces every higher component to vanish because the algebra is generated in degree one.
+\section{A normal basis and two truncation lengths}\label{sec:basis}
+In an inhomogeneous relation, a rewriting rule need not preserve ordinary degree. For the following family it respects a filtration in the direction needed for termination of long words.
+\begin{theorem}\label{thm:basis}
+Let $P,Q\in y^2 K[y]$ and $n\ge2$. In
+\[
+ B_n=\F/(x^n,y^n,xy-P(y)-Q(y)x)
+\]
+the words $y^ix^j$, $0\le i,j<n$, form a basis. The dimension is $n^2$ and the nilpotence index of $(x,y)$ is $2n-1$.
+\end{theorem}
+\begin{proof}
+Setting $\delta(1)=0$, the relation gives for $i\ge1$
+\[
+ xy^i=Q(y)^i x+\delta(y^i),\qquad
+ \delta(y^i)=P(y)\sum_{s=0}^{i-1}Q(y)^s y^{i-1-s}.
+\]
+This follows by induction on $i$. The two coefficients are divisible by $y^{2i}$ and $y^{i+1}$ respectively. Thus the normal-word span contains $1$ and is closed under left multiplication by each generator. On a normal word with indices $(i,j)$, each left multiplication produces only terms with index sum at least $i+j+1$. If $i=0$, multiplication by $x$ just increments $j$. All words of length $2n-1$ therefore vanish.
+
+Independence requires a representation satisfying the power relations as well as the rewriting rule. Put $R=K[y]/(y^n)$ and let $e_0,\dots,e_{n-1}$ index copies of $R$, with $e_n=0$. Substitution $\sigma(u)=u(Q(y))$ and the displayed formula for $\delta$, extended linearly, descend to $R$. Define
+\[
+ Y(ue_j)=yue_j,\qquad X(ue_j)=\delta(u)e_j+\sigma(u)e_{j+1}.
+\]
+The identities $\delta(yu)=P(y)u+Q(y)\delta(u)$ and $\sigma(yu)=Q(y)\sigma(u)$ give $XY=P(Y)+Q(Y)X$. We have $Y^n=0$. On constants $X$ shifts the component index; on positive $y$-degree vectors it strictly raises the minimum $y$-degree. These two invariant spaces span the model, so $X^n=0$. Finally $Y^iX^je_0=y^ie_j$. These vectors are independent, including the top vector $y^{n-1}e_{n-1}$; the asserted index follows.
+\end{proof}
+
+For Mare's second example $xy^2+y^2+y^2x$, map $x$ to $E_{12}$ and $y$ to $tE_{21}$ in $M_2(K[t])$. The images square to zero and satisfy the extra relation. The images $t^jE_{11}$ of $(xy)^j$ are independent for $j\ge1$, at every cutoff $n\ge2$. For the first proposed example, $P=Q=-y^2$ in Theorem~\ref{thm:basis}, so its dimension is exactly $n^2$ for every $n\ge2$.
+
+\begin{proposition}\label{prop:unequal}
+For $n,m\ge2$ the quotient $B_{n,m}=\F/(x^n,y^m,xy-ay^2-by^2x)$ has dimension $nm$ if $a=0$ and $n\min(m,n+1)$ if $a\ne0$.
+\end{proposition}
+\begin{proof}
+The spanning and degree argument above works with the rectangle $i<m$, $j<n$, so $(x,y)$ is nilpotent. For $a\ne0$ the interaction of the two truncations matters. Induction gives elements $H_k\in B_{n,m}$ with
+\[
+ x^ky=a^k y^{k+1}+a^{k-1}b\,y^{k+1}x+y^{k+2}H_k\qquad(k\ge1).
+\]
+At $k=1$ this is the defining relation. For $i\ge2$ the formula for $xy^i$ has leading term $a y^{i+1}$ and remaining terms in $y^{i+2}B_{n,m}$. Left multiplication by $x$ increases the $y$-order of the last remainder by at least one. These two observations give the induction step. At $k=n$ the right side is $y^{n+1}$ times $a^n+a^{n-1}b x+yH_n$, a unit because its constant term is nonzero and $(x,y)$ is nilpotent. Hence $y^{n+1}=0$.
+
+Use the representation from Theorem~\ref{thm:basis} with $K[y]/(y^d)$ in each of $n$ columns, where $d=m$ if $a=0$ and $d=\min(m,n+1)$ otherwise. For $a=0$ we have $\delta=0$ and $X$ always advances a column. For $a\ne0$, $X^n$ kills positive-degree vectors because $d\le n+1$, and kills the constants by the column bound. Thus the normal words with $i<d$, $j<n$ again act independently.
+\end{proof}
+Taking $m=n+2$ distinguishes the $a=0$ and $a\ne0$ families by dimension, although their dimensions agree at every equal cutoff.
+
+\section{A growth obstruction}
+\begin{theorem}\label{thm:growth}
+Let $r\ge3$ and $f\in J^2$. For every $n\ge4$, $A(f;n,\ldots,n)$ is infinite-dimensional. When $r=2$ and $f\in J^3$, the same conclusion holds for $n\ge10$.
+\end{theorem}
+\begin{proof}
+Filter the free algebra by minimum word degree, and pass to its complete power series algebra modulo the closed ideal of the relations. For a relation of order at least $s$, its contribution to the relator series at $0<t<1$ is at most $t^s$; a zero relator may be omitted. The filtered Golod--Shafarevich criterion~\cite[Theorem 2.6 and Proposition 2.7]{ershov} gives infinite dimension if \mbox{$1-rt+t^s+rt^n<0$}. For $r\ge3$, $s=2$, take $t=1/2$. The upper bound is $(20-7r)/16<0$. For $r=2$, $s=3$, take $t=2/3$; at $n=10$ the value is $-139/59049$ and it decreases with $n$.
+
+The polynomial quotient has dense image in this separated filtered completion. If that image were finite-dimensional, its intersections with the filtration terms would stabilize at their intersection, zero. Choose a filtration level where the intersection is zero. Density at all higher levels then forces that entire filtration term to vanish. By density, the completion would equal the finite-dimensional image, a contradiction.
+\end{proof}
+
+In particular, a single additional relation cannot give admissibility at every cutoff on three or more generators. In two generators, admissibility for every common exponent requires a nonzero quadratic part. The next example shows the distinction between this necessary condition and one that guarantees admissibility.
+
+\section{A cubic perturbation}\label{sec:cubic}
+Let $q=xy-yx$ and take $f=q+(x-y)q+q(x-y)$. Its quadratic part is the commutator. Its cubic part already belongs to the two-sided ideal of the commutator. At cutoff three the completed quotient is finite-dimensional: the associated graded algebra is a quotient of $K[x,y]/(x^3,y^3)$, so the augmentation filtration stabilizes by level five. In the polynomial quotient, however, $(xy)^j$ survives for every $j\ge1$. Indeed take
+\[
+ X=\begin{pmatrix}0&1&0\\0&0&1\\0&0&0\end{pmatrix},
+ \qquad Y=\begin{pmatrix}-2&2&-2\\-2&1&-3\\1&-1&1\end{pmatrix}.
+\]
+Over the integers, multiplication gives $X^3=Y^3=f(X,Y)=0$. The last row of $XY$ is zero and its leading $2\times2$ block has determinant one. Thus no power of $XY$ vanishes after passage to any field. This example leaves open the classification of all inhomogeneous relations of degree at most three with the coefficient restrictions in the original question.
+
+\section*{Proofs and verification}
+The \href{https://github.com/zxcipo753/power-truncated-free-algebras}{accompanying repository} contains the Lean sources and exact computations. The Lean development proves the growth obstruction in Theorem~\ref{thm:growth} using finite-dimensional word spaces. It also verifies the normal basis and dimension in Theorem~\ref{thm:basis} when $P=ay^2$ and $Q=by^2$, together with the square and cubic matrix obstructions. The projective-orbit criterion, the Hilbert function and the results for general $P,Q$ and unequal exponents are established by the proofs above. An independent row reduction on words checks the Hilbert formula in degrees through seven for all projective classes of invertible quadratic relations over $\mathbf F_2$, $\mathbf F_3$, and $\mathbf F_5$, with $2\le u,v\le4$.
+
+\begin{samepage}
+\section*{Author contributions and use of AI}
+Peiwei Wu set the research direction and contributed to the framing of the manuscript. Qian Peng organized the research and revision. Codex assisted with the mathematical derivations, literature searches, construction and testing of the Lean proofs, and drafting and editing of the text. The worked examples proposed in the original question are due to Mare.
+
+\end{samepage}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{mare} Mare, \emph{Finding non-commutative finite-dimensional ``hypersurface'' algebras}, MathOverflow, 20 May 2021. \url{https://mathoverflow.net/q/393302}.
+\bibitem{zhang} J.~J. Zhang, Twisted graded algebras and equivalences of graded categories, \emph{Proc. London Math. Soc.} (3) \textbf{72} (1996), 281--311. \href{https://doi.org/10.1112/plms/s3-72.2.281}{doi:10.1112/plms/s3-72.2.281}.
+\bibitem{guccione} J.~A. Guccione, J.~J. Guccione and C. Valqui, Non commutative truncated polynomial extensions, \emph{J. Pure Appl. Algebra} \textbf{216} (2012), 2315--2337. \url{https://arxiv.org/abs/1008.4076}.
+\bibitem{clw} C. Cibils, A. Lauve and S. Witherspoon, Hopf quivers and Nichols algebras in positive characteristic, \emph{Proc. Amer. Math. Soc.} \textbf{137} (2009), 4029--4041. \href{https://doi.org/10.1090/S0002-9939-09-10001-1}{doi:10.1090/S0002-9939-09-10001-1}.
+\bibitem{rrz} Z. Reichstein, D. Rogalski and J.~J. Zhang, Projectively simple rings, \emph{Adv. Math.} \textbf{203} (2006), 365--407. \url{https://arxiv.org/abs/math/0401098}.
+\bibitem{mov} A. Malkin, V. Ostrik and M. Vybornov, Quiver varieties and Lusztig's algebra, \emph{Adv. Math.} \textbf{203} (2006), 514--536. \href{https://doi.org/10.1016/j.aim.2005.05.002}{doi:10.1016/j.aim.2005.05.002}.
+\bibitem{eu} P. Etingof and C.-H. Eu, Koszulity and the Hilbert series of preprojective algebras. \url{https://arxiv.org/abs/math/0512287}.
+\bibitem{ershov} M. Ershov, Golod--Shafarevich groups: a survey, \emph{Int. J. Algebra Comput.} \textbf{22} (2012), 1230001. \url{https://arxiv.org/abs/1206.0490}.
+\end{thebibliography}
+\end{document}
