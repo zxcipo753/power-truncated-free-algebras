@@ -17,14 +17,19 @@ keywords:
   - free associative algebras
   - power truncations
 preferred-citation:
-  type: manuscript
-  title: "Admissibility and dimension in power-truncated free algebras"
+  type: article
+  title: Admissibility and dimension in power-truncated free algebras
   authors:
-    - family-names: Wu
-      given-names: Peiwei
-      orcid: "https://orcid.org/0009-0008-3096-1669"
-    - family-names: Peng
-      given-names: Qian
-      orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: https://orcid.org/0009-0008-3096-1669
+  - family-names: Peng
+    given-names: Qian
+    orcid: https://orcid.org/0009-0009-2486-2485
   year: 2026
-  url: "https://github.com/zxcipo753/power-truncated-free-algebras"
+  version: 1.0.0
+  medium: Preprint
+  publisher:
+    name: Zenodo
+  doi: 10.5281/zenodo.24747925
+  url: https://doi.org/10.5281/zenodo.24747925

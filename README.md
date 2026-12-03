@@ -2,6 +2,10 @@
 
 Peiwei Wu and Qian Peng · Corresponding author: Qian Peng
 
+**Cite this paper**
+
+Wu, P., & Peng, Q. (2026). *Admissibility and dimension in power-truncated free algebras* (Version 1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.24747925](https://doi.org/10.5281/zenodo.24747925)
+
 [Read the manuscript](paper/manuscript.pdf) · [LaTeX source](paper/manuscript.tex) · [Mare's original question](https://mathoverflow.net/q/393302) · [Higher-generator disproof](platform/proofs/mo-393302.lean)
 
 The paper studies the quotient of a free associative algebra by powers of its fixed generators and one additional relation. The choice of fixed generators matters even after a change of variables puts a quadratic relation into normal form.
